@@ -959,6 +959,81 @@
             line-height: 1.6;
         }
 
+        /* PROGRAM */
+        #program {
+            scroll-margin-top: 60px;
+        }
+
+        .program-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.3rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-heading .section-title {
+            margin: 0;
+        }
+
+        .program-details {
+            color: var(--color-text-light);
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .program-details time {
+            display: block;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .program-schedule {
+            list-style: none;
+            border-top: 2px solid var(--color-bg-hero);
+        }
+
+        .program-slot {
+            display: grid;
+            grid-template-columns: 10rem minmax(0, 1fr);
+            gap: 0.25rem 1.5rem;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .program-time {
+            color: var(--color-text-light);
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
+        }
+
+        .program-slot h3 {
+            font: 700 1.2rem/1.45 'Space Grotesk', sans-serif;
+            color: var(--color-bg-dark);
+        }
+
+        .program-awards {
+            background: #fffbf1;
+            box-shadow: inset 3px 0 var(--color-accent);
+        }
+
+        .program-awards p {
+            margin: 0.5rem 0 0.25rem;
+        }
+
+        .program-awards ul {
+            padding-left: 1.3rem;
+        }
+
+        .program-awards li::marker {
+            color: #966c15;
+        }
+
+        .program-awards li span {
+            color: var(--color-text-light);
+        }
+
         /* LEADERBOARD */
         .leaderboard-header {
             margin-bottom: 1.25rem;
@@ -1240,9 +1315,24 @@
         }
 
         /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav .nav-inner {
+                padding-inline: 1rem;
+                gap: 0.75rem;
+            }
+
+            nav ul {
+                justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 0 0.9rem;
+            }
+        }
+
         @media (max-width: 700px) {
             nav ul {
-                gap: 0.85rem;
+                gap: 0 0.85rem;
+                font-size: 0.78rem;
+                line-height: 1.55;
             }
 
             nav ul li a {
@@ -1278,13 +1368,34 @@
             }
         }
 
+        @media (max-width: 630px) {
+            .program-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .program-details {
+                text-align: left;
+            }
+
+            .program-slot {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+        }
+
         @media (max-width: 480px) {
             nav ul {
+                flex-wrap: nowrap;
                 gap: 0.6rem;
             }
 
-            nav ul li:not(:nth-child(3)):not(:nth-child(4)) {
+            nav ul li:not(.nav-priority) {
                 display: none;
+            }
+
+            nav .logo {
+                line-height: 1.15;
             }
 
             .badges {
@@ -1303,6 +1414,18 @@
                 flex-direction: column;
             }
         }
+
+        @media (max-width: 400px) {
+            nav .nav-inner {
+                flex-direction: column;
+                justify-content: center;
+                gap: 0;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1313,8 +1436,9 @@
         <ul>
             <li><a href="#background">Background</a></li>
             <li><a href="#challenge">Challenge</a></li>
-            <li><a href="#leaderboard">Leaderboard</a></li>
-            <li><a href="#timeline">Timeline</a></li>
+            <li class="nav-priority"><a href="#leaderboard">Leaderboard</a></li>
+            <li class="nav-priority"><a href="#timeline">Timeline</a></li>
+            <li class="nav-priority"><a href="#program">Program</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#team">Team</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -1771,6 +1895,46 @@
                 <div class="timeline-desc">Competition workshop at NeurIPS 2026 in Paris</div>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" aria-labelledby="program-title">
+    <div class="section-inner">
+        <div class="section-label">NeurIPS 2026 · Paris</div>
+        <div class="program-heading">
+            <h2 class="section-title" id="program-title">Program</h2>
+            <div class="program-details">
+                <time datetime="2026-12-12">December 12, 2026</time>
+                Palais des Congrès, Room 362-363
+            </div>
+        </div>
+        <ol class="program-schedule">
+            <li class="program-slot">
+                <div class="program-time"><time>13:00</time> – <time>13:15</time></div>
+                <h3>Opening Remarks</h3>
+            </li>
+            <li class="program-slot">
+                <div class="program-time"><time>13:15</time> – <time>13:30</time></div>
+                <h3>Competition Overview</h3>
+            </li>
+            <li class="program-slot program-awards">
+                <div class="program-time"><time>13:30</time> – <time>15:00</time></div>
+                <div>
+                    <h3>Awards Ceremony</h3>
+                    <p>Oral Presentations by:</p>
+                    <ul>
+                        <li>Main Track Prize Winners <span>(including the White-Box Award)</span></li>
+                        <li>Small Models Track Prize Winners <span>(including the White-Box Award)</span></li>
+                        <li>Write-Up Prize Winners</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="program-slot">
+                <div class="program-time"><time>15:00</time> – <time>15:15</time></div>
+                <h3>Lightning Talks and Closing Remarks</h3>
+            </li>
+        </ol>
     </div>
 </section>
 
