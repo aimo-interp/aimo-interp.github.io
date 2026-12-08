@@ -990,16 +990,32 @@
         }
 
         .program-schedule {
-            list-style: none;
             font-size: calc(1rem - 1pt);
             border-top: 2px solid var(--color-bg-hero);
         }
 
+        .program-schedule ol {
+            list-style: none;
+        }
+
+        .program-group {
+            padding: 0.65rem 1.25rem;
+            border-left: 3px solid var(--color-primary);
+            background: #f0f4ff;
+            font: 700 1.1rem/1.5 'Space Grotesk', sans-serif;
+            color: var(--color-bg-dark);
+        }
+
+        .program-group.awards {
+            border-color: var(--color-accent);
+            background: #fffbf1;
+        }
+
         .program-slot {
             display: grid;
-            grid-template-columns: 10rem minmax(0, 1fr);
+            grid-template-columns: 8rem minmax(0, 1fr);
             gap: 0.25rem 1.5rem;
-            padding: 1.25rem 1.5rem;
+            padding: 0.9rem 1.25rem;
             border-bottom: 1px solid var(--color-border);
         }
 
@@ -1009,31 +1025,23 @@
             font-weight: 500;
         }
 
-        .program-slot h3 {
+        .program-slot h3,
+        .program-slot h4 {
             font: 700 calc(1.2rem - 1pt)/1.45 'Space Grotesk', sans-serif;
             color: var(--color-bg-dark);
         }
 
-        .program-awards {
-            background: #fffbf1;
-            box-shadow: inset 3px 0 var(--color-accent);
-        }
-
-        .program-awards p {
-            margin: 0.5rem 0 0.25rem;
+        .program-slot p {
+            margin: 0.2rem 0 0;
             font-size: inherit;
+            line-height: 1.5;
         }
 
-        .program-awards ul {
-            padding-left: 1.3rem;
-        }
-
-        .program-awards li::marker {
-            color: #966c15;
-        }
-
-        .program-awards li span {
+        .program-break {
+            padding-block: 0.5rem;
+            background: var(--color-bg-light);
             color: var(--color-text-light);
+            font-weight: 600;
         }
 
         /* LEADERBOARD */
@@ -1382,7 +1390,12 @@
 
             .program-slot {
                 grid-template-columns: 1fr;
-                padding: 1rem;
+                padding-inline: 1rem;
+            }
+
+            .program-break {
+                grid-template-columns: auto 1fr;
+                column-gap: 1rem;
             }
         }
 
@@ -1911,32 +1924,163 @@
                 Palais des Congrès, Room 362-363
             </div>
         </div>
-        <ol class="program-schedule">
-            <li class="program-slot">
-                <div class="program-time"><time>13:00</time> – <time>13:15</time></div>
-                <h3>Opening Remarks</h3>
-            </li>
-            <li class="program-slot">
-                <div class="program-time"><time>13:15</time> – <time>13:30</time></div>
-                <h3>Competition Overview</h3>
-            </li>
-            <li class="program-slot program-awards">
-                <div class="program-time"><time>13:30</time> – <time>15:00</time></div>
-                <div>
-                    <h3>Awards Ceremony</h3>
-                    <p>Oral Presentations by:</p>
-                    <ul>
-                        <li>Main Track Prize Winners <span>(including the White-Box Award)</span></li>
-                        <li>Small Models Track Prize Winners <span>(including the White-Box Award)</span></li>
-                        <li>Write-Up Prize Winners</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="program-slot">
-                <div class="program-time"><time>15:00</time> – <time>15:15</time></div>
-                <h3>Lightning Talks &amp; Closing Remarks</h3>
-            </li>
-        </ol>
+        <div class="program-schedule">
+            <ol aria-label="Opening sessions">
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:00</time> – <time>13:15</time>
+                    </div>
+                    <div>
+                        <h3>Opening Remarks</h3>
+                        <p>Organizers</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:15</time> – <time>13:30</time>
+                    </div>
+                    <div>
+                        <h3>Competition Overview</h3>
+                        <p>Organizers</p>
+                    </div>
+                </li>
+            </ol>
+            <h3 class="program-group awards" id="program-awards">Awards Ceremony</h3>
+            <ol aria-labelledby="program-awards">
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:30</time> – <time>13:38</time>
+                    </div>
+                    <div>
+                        <h4>Heimdall: Seeing Through Spurious Reasoning in Large Language Models</h4>
+                        <p>Vishesh Kumar Singh, Ishita Rane, Kushagra Baingaha, Ratan S. Bhagavati, Saumya Shreyasee, Abhinav Kshitij, Saarthak Upadhyay, Animesh Mahasuar, Chaitanya Malhotra, Archi, Priyansh Paliwal</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:38</time> – <time>13:46</time>
+                    </div>
+                    <div>
+                        <h4>Spurious Reasoning Drifts Apart: White-Box Self-Contrast Signals for AIMO-Interp, and How Far We Could Validate Them</h4>
+                        <p>Shabd Sahni, Prakash Sahni</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:46</time> – <time>13:54</time>
+                    </div>
+                    <div>
+                        <h4>How Long Will It Think? Hidden-State Length Probes Predict the Robustness of Reasoning Models</h4>
+                        <p>Minjoon Yoo</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>13:54</time> – <time>14:02</time>
+                    </div>
+                    <div>
+                        <h4>Sanjaya: Reading Reasoning Load from a Model's Hidden States</h4>
+                        <p>Bandaru Ganesh Sai Manideep, Charanraj Thimmisetty</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:02</time> – <time>14:10</time>
+                    </div>
+                    <div>
+                        <h4>Does the Majority Answer Survive a Push? Long-Trace Self-Consistency and Residual-Stream Perturbation for Robustness Prediction</h4>
+                        <p>Buyantuev Aleksandr, Aliaksei Korshuk, Ilya Makarov</p>
+                    </div>
+                </li>
+                <li class="program-slot program-break">
+                    <div class="program-time">
+                        <time>14:10</time> – <time>14:20</time>
+                    </div>
+                    <span>Break</span>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:20</time> – <time>14:28</time>
+                    </div>
+                    <div>
+                        <h4>Fragile or Just Hard? Robustness Prediction from Reasoning Probes</h4>
+                        <p>Hannah Bansal</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:28</time> – <time>14:36</time>
+                    </div>
+                    <div>
+                        <h4>Easy to Solve, Hard to Break? Label-Free Prediction of Answer Robustness in Reasoning Models</h4>
+                        <p>Md. Farhan Ishraq, Didhiti Nahid, Nakib Saleh, Md. Farhan Ishmam</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:36</time> – <time>14:44</time>
+                    </div>
+                    <div>
+                        <h4>New Ways to Predict Robustness: Gaussian Probes and Vocabulary Masks for Math Reasoning</h4>
+                        <p>Rohan Kathuria, Mario Giulianelli, Gabriele Sarti</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:44</time> – <time>14:52</time>
+                    </div>
+                    <div>
+                        <h4>Same Problem, Different Verdicts: Evaluating Behavioural Signals for Robustness Prediction</h4>
+                        <p>Vaibhav Kanojia</p>
+                    </div>
+                </li>
+                <li class="program-slot program-break">
+                    <div class="program-time">
+                        <time>14:52</time> – <time>14:55</time>
+                    </div>
+                    <span>Break</span>
+                </li>
+            </ol>
+            <h3 class="program-group" id="program-lightning">Lightning Talks</h3>
+            <ol aria-labelledby="program-lightning">
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>14:55</time> – <time>15:00</time>
+                    </div>
+                    <div>
+                        <h4>Reading Robustness from One Truncated Trace: Methods for Detecting Spurious Math Reasoning</h4>
+                        <p>Sabyasachi Choudhury, Garv</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>15:00</time> – <time>15:05</time>
+                    </div>
+                    <div>
+                        <h4>Solvability Probes and Model-Specific Fusion for AIMO Robustness Prediction</h4>
+                        <p>Anh Phan Viet, Nguyen Duc Tuan, Phí Minh Hiếu</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>15:05</time> – <time>15:10</time>
+                    </div>
+                    <div>
+                        <h4>A Real Effect, an Unprovable Margin: Hidden-State Drift and the Limits of Evaluating Robustness Probes on Small Models</h4>
+                        <p>Raj Milind Taware</p>
+                    </div>
+                </li>
+                <li class="program-slot">
+                    <div class="program-time">
+                        <time>15:10</time> – <time>15:15</time>
+                    </div>
+                    <div>
+                        <h4>Comparing Hidden-State Probes and Forced-Answer Features for Predicting Mathematical Problem-Solving Success in Olmo-3-7B-Think</h4>
+                        <p>Léa Ha My Nguyen</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
     </div>
 </section>
 
