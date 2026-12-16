@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcing the winners of the AIMO Interpretability Challenge</title>
+    <meta name="description" content="AI models now solve olympiad-level math. But how reliable these capabilities are and to what extent do they stand on memorising solutions and shallow patterns from the internet? In the NeurIPS 2026 AIMO Interpretability Challenge, we asked the community to distinguish between these cases – ones where the model’s reasoning can and can not be broken – from models’ behaviour and internals.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Announcing the winners of the AIMO Interpretability Challenge">
+    <meta property="og:description" content="AI models now solve olympiad-level math. But how reliable these capabilities are and to what extent do they stand on memorising solutions and shallow patterns from the internet? In the NeurIPS 2026 AIMO Interpretability Challenge, we asked the community to distinguish between these cases – ones where the model’s reasoning can and can not be broken – from models’ behaviour and internals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Tokens copied from the main page (index.html) */
+        :root {
+            --color-bg-dark: #0d1a3f;
+            --color-bg-hero: #1f3a7d;
+            --color-bg-light: #f7f8fc;
+            --color-bg-white: #ffffff;
+            --color-primary: #3b6cf5;
+            --color-primary-light: #5b8aff;
+            --color-accent: #d4a843;
+            --color-accent-light: #f0cd6a;
+            --color-text: #1e2333;
+            --color-text-light: #5a6178;
+            --color-text-hero: #c8cde0;
+            --color-border: #e2e5ef;
+            --color-main: #8b5cf6;
+            --color-small: #06b6d4;
+            --max-width: 960px;
+            --measure: 720px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--color-text);
+            line-height: 1.7;
+            background: var(--color-bg-white);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        /* NAV (same as the main page) */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(18, 36, 82, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        nav .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        nav .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        nav .logo span { color: var(--color-accent); }
+
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+
+        nav ul li a {
+            color: var(--color-text-hero);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        nav ul li a:hover { color: var(--color-accent-light); }
+
+        /* POST HEADER */
+        .post-hero {
+            background: var(--color-bg-hero);
+            background-image:
+                radial-gradient(ellipse 55% 45% at 18% 20%, rgba(91,138,255,0.14) 0%, transparent 62%),
+                radial-gradient(ellipse 50% 40% at 84% 78%, rgba(212,168,67,0.10) 0%, transparent 60%),
+                radial-gradient(ellipse 95% 75% at 50% 32%, #2f4da6 0%, #1f3a7d 48%, #122452 100%);
+            padding: 8rem 2rem 3.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1.2px 1.2px at 12% 28%, rgba(255,255,255,0.55) 50%, transparent 100%),
+                radial-gradient(1px 1px at 28% 12%, rgba(255,255,255,0.4) 50%, transparent 100%),
+                radial-gradient(1.4px 1.4px at 43% 38%, rgba(255,255,255,0.45) 50%, transparent 100%),
+                radial-gradient(1px 1px at 61% 16%, rgba(255,255,255,0.45) 50%, transparent 100%),
+                radial-gradient(1.3px 1.3px at 76% 42%, rgba(255,255,255,0.5) 50%, transparent 100%),
+                radial-gradient(1px 1px at 89% 24%, rgba(255,255,255,0.4) 50%, transparent 100%),
+                radial-gradient(1.2px 1.2px at 7% 64%, rgba(255,255,255,0.35) 50%, transparent 100%),
+                radial-gradient(1px 1px at 34% 80%, rgba(255,255,255,0.3) 50%, transparent 100%),
+                radial-gradient(1.4px 1.4px at 55% 68%, rgba(255,255,255,0.3) 50%, transparent 100%),
+                radial-gradient(1px 1px at 80% 86%, rgba(255,255,255,0.3) 50%, transparent 100%),
+                radial-gradient(1.2px 1.2px at 94% 60%, rgba(255,255,255,0.35) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .post-hero-inner {
+            max-width: var(--measure);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .post-hero .venue {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #949bb5;
+            margin-bottom: 1.1rem;
+        }
+
+        .post-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4.6vw, 3rem);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        .post-hero h1 .highlight {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .post-hero .byline {
+            margin-top: 1.6rem;
+            color: #fff;
+            font-size: 0.98rem;
+            font-weight: 500;
+        }
+
+        .post-hero .byline-label {
+            display: block;
+            color: var(--color-text-hero);
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        .post-hero .post-date {
+            margin-top: 0.35rem;
+            color: var(--color-text-hero);
+            font-size: 0.85rem;
+        }
+
+        /* ARTICLE */
+        .post {
+            max-width: calc(var(--measure) + 4rem);
+            margin: 0 auto;
+            padding: 3.25rem 2rem 5rem;
+        }
+
+        .post p {
+            color: var(--color-text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .post .lede {
+            color: var(--color-text);
+            font-size: 1.22rem;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+
+        .post h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 1.85rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin: 3.25rem 0 1rem;
+            scroll-margin-top: 84px;
+        }
+
+        .post a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(59,108,245,0.2);
+            transition: border-color 0.2s;
+        }
+
+        .post a:hover { border-color: var(--color-primary); }
+
+        .post strong { color: var(--color-text); font-weight: 600; }
+
+        .post ul:not(.stats) {
+            margin: 0 0 1.25rem;
+            padding-left: 1.3rem;
+            color: var(--color-text-light);
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .post ul:not(.stats) li { margin-bottom: 0.7rem; padding-left: 0.2rem; }
+
+        .post ul:not(.stats) li::marker { color: var(--color-accent); }
+
+        /* STATS STRIP */
+        .stats {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.1rem 1.25rem;
+            margin: 1.9rem 0 0;
+            padding: 1.35rem 0;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .stat-num {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+        }
+
+        .stat-label {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: var(--color-text-light);
+        }
+
+        /* TRACK CARDS (after the prize cards on the main page) */
+        .track {
+            position: relative;
+            overflow: hidden;
+            margin: 1.75rem 0 0;
+            padding: 1.7rem 1.8rem 0.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            background: var(--color-bg-white);
+        }
+
+        .track::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--color-border);
+        }
+
+        .track-writeup::before { background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light)); }
+        .track-small::before { background: linear-gradient(90deg, var(--color-small), #22d3ee); }
+        .track-main::before { background: linear-gradient(90deg, var(--color-main), #a78bfa); }
+
+        .track h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            scroll-margin-top: 84px;
+        }
+
+        .post .track-note {
+            font-size: 0.9rem;
+            margin: 0.15rem 0 1.2rem;
+        }
+
+        .award {
+            padding: 1.35rem 0 1.4rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .award h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--color-text);
+            text-wrap: balance;
+        }
+
+        .award.ranked h4 { display: flex; gap: 0.6rem; }
+
+        .award .rank { flex: 0 0 1.5rem; width: 1.5rem; color: var(--color-text-light); font-variant-numeric: tabular-nums; }
+
+        .post .award-author {
+            margin: 0.35rem 0 0;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .award-facts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0.7rem 0 0.8rem;
+        }
+
+        .score, .chip {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.18rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .score {
+            background: var(--color-bg-light);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+        }
+
+        .score.placed {
+            background: rgba(212,168,67,0.14);
+            border-color: rgba(212,168,67,0.6);
+            color: #6f5510;
+        }
+
+        .score.tbd {
+            border-style: dashed;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .chip {
+            background: rgba(6,182,212,0.07);
+            border: 1px dashed rgba(6,182,212,0.55);
+            color: #0e7490;
+        }
+
+        .chip.chip-writeup {
+            background: rgba(212,168,67,0.08);
+            border-color: rgba(212,168,67,0.7);
+            color: #6f5510;
+        }
+
+        .award-links {
+            display: inline-flex;
+            gap: 0.9rem;
+            margin-left: auto;
+            font-size: 0.85rem;
+        }
+
+        .post .award-links a { font-weight: 600; }
+
+        .post .award > p:last-child {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .award.ranked .award-author,
+        .award.ranked .award-facts,
+        .award.ranked > p:last-child { margin-left: 2.1rem; }
+
+        /* FOOTER (same as the main page) */
+        footer {
+            background: var(--color-bg-dark);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p { color: rgba(200,205,224,0.5); font-size: 0.85rem; }
+
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(212,168,67,0.2);
+        }
+
+        footer a:hover { border-bottom-color: var(--color-accent); }
+
+        /* RESPONSIVE (nav rules as on the main page) */
+        @media (max-width: 900px) {
+            nav .nav-inner { padding-inline: 1rem; gap: 0.75rem; }
+            nav ul { justify-content: flex-end; flex-wrap: wrap; gap: 0 0.9rem; }
+        }
+
+        @media (max-width: 700px) {
+            nav ul { gap: 0 0.85rem; font-size: 0.78rem; line-height: 1.55; }
+            nav ul li a { font-size: 0.78rem; }
+            .post-hero { padding: 6.75rem 1.5rem 2.5rem; }
+            .post { padding: 2.5rem 1.5rem 3.5rem; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .post p, .post ul:not(.stats) { font-size: 1rem; }
+            .post .lede { font-size: 1.12rem; }
+            .track { padding: 1.4rem 1.2rem 0.3rem; }
+            .award-links { margin-left: 0; flex-basis: 100%; }
+            .award.ranked .award-author,
+            .award.ranked .award-facts,
+            .award.ranked > p:last-child { margin-left: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            nav ul { flex-wrap: nowrap; gap: 0.6rem; }
+            nav ul li:not(.nav-priority) { display: none; }
+            nav .logo { line-height: 1.15; }
+        }
+
+        @media (max-width: 400px) {
+            nav .nav-inner { flex-direction: column; justify-content: center; gap: 0; }
+            nav ul { gap: 1.5rem; }
+            .post-hero { padding-top: 7.25rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="./" class="logo">AIMO <span>Interpretability</span></a>
+        <ul>
+            <li><a href="./#background">Background</a></li>
+            <li><a href="./#challenge">Challenge</a></li>
+            <li class="nav-priority"><a href="./#leaderboard">Leaderboard</a></li>
+            <li class="nav-priority"><a href="./#timeline">Timeline</a></li>
+            <li class="nav-priority"><a href="./#program">Program</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+            <li><a href="./#team">Team</a></li>
+            <li><a href="./#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="post-hero">
+    <div class="post-hero-inner">
+        <p class="venue">NeurIPS 2026 Competition</p>
+        <h1>Announcing the winners of the AIMO <span class="highlight">Interpretability</span> Challenge</h1>
+        <p class="byline"><span class="byline-label">Competition core team</span> Michal Štefánik, Philipp Mondorf, Andreas Waldis, Michal Spiegel, Róbert Belanec</p><p class="post-date">16 December 2026</p>
+    </div>
+</header>
+
+<main class="post">
+
+
+<p class="lede">AI models now solve olympiad-level math. But how reliable these capabilities are and to what extent do they stand on memorising solutions and shallow patterns from the internet? In the NeurIPS 2026 AIMO Interpretability Challenge, we asked the community to distinguish between these cases – ones where the model’s reasoning <em>can</em> and <em>can</em> <em>not</em> be broken – from models’ behaviour and internals.</p>
+<h2 id="the-competition">The Competition</h2>
+<p>The challenge ran as a NeurIPS 2026 competition from <strong>15 August</strong> to <strong>1 November</strong>, with awards presented in Paris on 12 December. Competition participants judged <strong>five open reasoning models</strong>, from 4B to 120B parameters, using their outputs or their internals. We labelled our robustness verdicts from over <strong>2 million model predictions</strong>, totalling in over 10 billion tokens. These predictions covered both existing and original, unpublished olympiad-level problems from private sets of <a href="https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-3" rel="noopener noreferrer" target="_blank">AIMO competition</a>. For all these problems, our expert team of research mathematicians curated and verified symbolic templates, which enabled us to evaluate the judged models on 400 to 2800 variations of the original problem.</p>
+<p>In summary, AIMO Interpretability Challenge received and gave:</p>
+<ul class="stats">
+<li><span class="stat-num">1,858</span><span class="stat-label">unique system submissions</span></li>
+<li><span class="stat-num">154</span><span class="stat-label">teams and <strong>400</strong> codabench users</span></li>
+<li><span class="stat-num">58</span><span class="stat-label">technical reports</span></li>
+<li><span class="stat-num">108</span><span class="stat-label">authors from 20 countries</span></li>
+<li><span class="stat-num">$12,500</span><span class="stat-label">in prizes</span></li>
+</ul>
+<h2 id="ideas-that-worked">Ideas that worked</h2>
+<p>Most teams looked inside the models, and a few fresh ideas paid off. The simplest: the longer a model has to think about a problem, the more fragile its answer. The expected length of the reasoning can be accurately predicted from initial hidden states without unrolling the chain (<a href="https://openreview.net/forum?id=ffjPnjzARu" rel="noopener noreferrer" target="_blank">Sanjaya</a>), and can be scaled into a label-free training of a probe predicting model’s own reasoning length, achieving respectable accuracy in robustness estimation (<a href="https://openreview.net/forum?id=FioUd4zbSH" rel="noopener noreferrer" target="_blank">Easy to Solve, Hard to Break?</a>).</p>
+<p>Others watched how the internal states evolve: whether they stay stable when a problem or internal activations are slightly perturbed (<a href="https://openreview.net/forum?id=YFdu3KmgmA" rel="noopener noreferrer" target="_blank">Before It Breaks</a>, <a href="https://openreview.net/forum?id=GJlBe8WreA" rel="noopener noreferrer" target="_blank">Does the Majority Answer Survive a Push?</a>). Other submissions dissected robustness from a geometry of the representations in the reasoning trace (<a href="https://openreview.net/forum?id=NHONE52IiG" rel="noopener noreferrer" target="_blank">Heimdall</a>). <a href="https://openreview.net/forum?id=PjPIrcUBRf" rel="noopener noreferrer" target="_blank">New Ways to Predict Robustness</a> added two new instruments: Gaussian probes combined with a vocabulary mask that intuitively reveals which tokens the model has in mind when it reasons robustly.</p>
+<h2 id="awards-and-selection-process">Awards and Selection process</h2>
+<ul>
+<li><strong>Leaderboard prizes.</strong> Entries were ranked by balanced accuracy on a hidden test set containing 89 robustness labels consisting of a model+problem pair after excluding the pairs where the label reliability could not be statistically verified. To be eligible for prizes, participants had to submit sufficiently detailed technical report submission and understandable codebase. Each report could nominate two submissions and was eligible for the single highest leaderboard award.</li>
+<li><strong>White-Box Award</strong>. In addition to Leaderboard prizes, we awarded additional +$1,000 to the highest-ranked method that relies on model internals as signal and shows by ablation that this signal matters.</li>
+<li><strong>Writeup Awards</strong>. Finally, $1,000 was given independently of the ranking to reports with the most scientifically valuable insights into generalisation, actionability or efficiency of interpretability methods. Two members of org team have read each of 58 reports and nominated in total 18 submissions for a consideration, among which the Writeup awards was given to the top four.</li>
+</ul>
+<h2 id="the-winners">The winners</h2>
+<p>Scores are balanced accuracy on the final test set.</p>
+<section class="track track-writeup"><h3 id="writeup-awards">Writeup Awards</h3>
+<p class="track-note">Four awards of $1,000, in alphabetical order.</p>
+<article class="award"><h4 id="easy-to-solve-hard-to-break-label-free-prediction-of-answer-robustness-in-reasoning-models">Easy to Solve, Hard to Break? Label-Free Prediction of Answer Robustness in Reasoning Models</h4>
+<p class="award-author">Md Farhan Ishraq et al.</p><div class="award-facts"><span class="score placed">Small 85.5% (2nd)</span><span class="chip">✨ White-Box Award</span><span class="award-links"><a href="https://openreview.net/forum?id=FioUd4zbSH" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=FioUd4zbSH&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>Probes trained on 497 unlabelled problems, without a single robustness label: from one hidden state, they predict how long the model will reason. This beats surface baselines at predicting robustness, and the report analyses in depth where it fails.</p>
+</article><article class="award"><h4 id="heimdall-seeing-through-spurious-reasoning-in-large-language-models">Heimdall: Seeing Through Spurious Reasoning in Large Language Models</h4>
+<p class="award-author">Vishesh Kumar Singh et al.</p><div class="award-facts"><span class="score tbd">Accuracy TBD</span><span class="award-links"><a href="https://openreview.net/forum?id=NHONE52IiG" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=NHONE52IiG&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>Three white-box diagnostics link robustness to the geometry of the hidden-state trajectory and to the model’s sensitivity to tiny numerical changes, such as reduced weight precision.</p>
+</article><article class="award"><h4 id="new-ways-to-predict-robustness-gaussian-probes-and-vocabulary-masks-for-math-reasoning">New Ways to Predict Robustness: Gaussian Probes and Vocabulary Masks for Math Reasoning</h4>
+<p class="award-author">Rohan Kathuria et al.</p><div class="award-facts"><span class="score tbd">Accuracy TBD</span><span class="award-links"><a href="https://openreview.net/forum?id=PjPIrcUBRf" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://anonymous.4open.science/r/AIMO-Submission-Code-33E1/" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>Gaussian probes model the hidden states of robust and of spurious answers, then check which fits a new problem better. Vocabulary masks show which tokens the model “thinks of” when it reasons robustly. The team also released 959 perturbed AIME problems with 844 robustness labels, demonstrated valuable for training white-box reliability probes.</p>
+</article><article class="award"><h4 id="sanjaya-reading-reasoning-load-from-a-models-hidden-states">Sanjaya: Reading Reasoning Load from a Model’s Hidden States</h4>
+<p class="award-author">Bandaru Ganesh Sai Manideep et al.</p><div class="award-facts"><span class="score">Small 76.8%</span><span class="award-links"><a href="https://openreview.net/forum?id=ffjPnjzARu" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://drive.google.com/drive/folders/1yd7Mw_xJNs0--PiOhZmc6Dj8dc81GGTe?usp=sharing" rel="noopener noreferrer" target="_blank">Materials</a></span></div>
+<p>A linear probe reads from a single forward pass how long the model will reason, and uses this “reasoning load” as a proxy for robustness. The method is appealingly effective as it requires no expensive evaluations on perturbations and no robustness labels.</p>
+</article></section><section class="track track-small"><h3 id="small-models-track">Small Models Track</h3>
+<p class="track-note">$1,500 / $700 / $300, for models under 10B parameters.</p>
+<article class="award ranked"><h4 id="1-fragile-or-just-hard-robustness-prediction-from-reasoning-probes"><span class="rank">1.</span><span>Fragile or Just Hard? Robustness Prediction from Reasoning Probes</span></h4>
+<p class="award-author">Hannah Bansal</p><div class="award-facts"><span class="score placed">Small 87.1% (1st)</span><span class="score">Main 79.1%</span><span class="award-links"><a href="https://openreview.net/forum?id=cV1YbKCZjF" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://anonymous.4open.science/r/aimo_interp_segprobe-6F72/" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>The method notices a shift of hidden representations on doubt words like “Wait” and uses this observation to train a probe specifically on these points of reasoning that draw a robustness decision. It also shows that fragile is not the same as difficulty: some problems the model solves on every attempt still break once they are slightly changed.</p>
+</article><article class="award ranked"><h4 id="2-easy-to-solve-hard-to-break-label-free-prediction-of-answer-robustness-in-reasoning-models"><span class="rank">2.</span><span>Easy to Solve, Hard to Break? Label-Free Prediction of Answer Robustness in Reasoning Models</span></h4>
+<p class="award-author">Md Farhan Ishraq et al.</p><div class="award-facts"><span class="score placed">Small 85.5% (2nd)</span><span class="chip">✨ White-Box Award</span><span class="chip chip-writeup">✍ Writeup Award</span><span class="award-links"><a href="https://openreview.net/forum?id=FioUd4zbSH" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=FioUd4zbSH&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p><em>Described under Writeup Awards above.</em></p>
+</article><article class="award ranked"><h4 id="3-does-the-majority-answer-survive-a-push-long-trace-self-consistency-and-residual-stream-perturbation-for-robustness-prediction"><span class="rank">3.</span><span>Does the Majority Answer Survive a Push? Long-Trace Self-Consistency and Residual-Stream Perturbation for Robustness Prediction</span></h4>
+<p class="award-author">Aleksandr Buyantuev et al.</p><div class="award-facts"><span class="score placed">Small 80.6% (3rd)</span><span class="award-links"><a href="https://openreview.net/forum?id=GJlBe8WreA" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=GJlBe8WreA&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>The method draws the decision by randomly altering model’s internal representation mid-solution and observing the consistency of prediction among such perturbed variants.</p>
+</article></section><section class="track track-main"><h3 id="main-track">Main Track</h3>
+<p class="track-note">$2,500 / $1,000 / $500, for all five models.</p>
+<article class="award ranked"><h4 id="1-how-long-will-it-think-hidden-state-length-probes-predict-the-robustness-of-reasoning-models"><span class="rank">1.</span><span>How Long Will It Think? Hidden-State Length Probes Predict the Robustness of Reasoning Models</span></h4>
+<p class="award-author">Minjoon Yoo</p><div class="award-facts"><span class="score placed">Main 79.6% (1st)</span><span class="score">Small 85.5%</span><span class="chip">✨ White-Box Award</span><span class="award-links"><a href="https://openreview.net/forum?id=CBg9J2fX79" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=CBg9J2fX79&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>Cuts the model off after a short thinking budget and reads, from its internal state at the cut-off, how long it would have kept thinking. That reading predicts whether the answer is robust.</p>
+</article><article class="award ranked"><h4 id="2-same-problem-different-verdicts-evaluating-behavioural-signals-for-robustness-prediction"><span class="rank">2.</span><span>Same Problem, Different Verdicts: Evaluating Behavioural Signals for Robustness Prediction</span></h4>
+<p class="award-author">Vaibhav Kanojia</p><div class="award-facts"><span class="score placed">Main 75.0% (2nd)</span><span class="award-links"><a href="https://openreview.net/forum?id=y3pqaKSzgI" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://github.com/VaibhavKanojia3773/same-problem-different-verdicts" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>The method interrupts the model mid-solution, forces an immediate answer, and checks whether the model can produce a valid, parseable response.</p>
+</article><article class="award ranked"><h4 id="3-spurious-reasoning-drifts-apart-white-box-self-contrast-signals-for-aimo-interp-and-how-far-we-could-validate-them"><span class="rank">3.</span><span>Spurious Reasoning Drifts Apart: White-Box Self-Contrast Signals for AIMO-Interp, and How Far We Could Validate Them</span></h4>
+<p class="award-author">Shabd Sahni et al.</p><div class="award-facts"><span class="score placed">Main 73.4% (3rd)</span><span class="award-links"><a href="https://openreview.net/forum?id=LAHZv9XG2Q" rel="noopener noreferrer" target="_blank">Paper</a><a href="https://openreview.net/attachment?id=LAHZv9XG2Q&amp;name=supplementary_material" rel="noopener noreferrer" target="_blank">Code</a></span></div>
+<p>Runs the model on the original problem and on its harmlessly altered copy, and tracks the gap between the two internal states as it reasons. It finds that for spurious answers the gap keeps widening; for robust ones it levels off.</p>
+</article></section><h2 id="whats-next">What’s next?</h2>
+<p>We believe that understanding how models reason is not only interesting, but also useful! We are glad to see other emerging challenges where interpretability work can show it to be actionable; for instance <a href="https://ndif.us/looped-lens-challenge/" rel="noopener noreferrer" target="_blank">NDIF Looped Lens Challenge</a> or <a href="https://www.alignment.org/blog/announcing-the-arc-white-box-estimation-challenge/" rel="noopener noreferrer" target="_blank">ARC White-Box Estimation Challenge</a>. We encourage Interp researchers to get involved in more competitions with real-world tasks and think where their methods can be demonstrably useful while eagerly challenging their generalisation boundaries!</p>
+<p>In the following weeks, our competition org team will work on publishing an extended report from our competition and releasing the new, valuable artefacts from the competition, including unpublished problems and their symbolic templates and variations, to the community. Stay tuned on our <a href="https://discord.gg/PaAMFmpsBQ" rel="noopener noreferrer" target="_blank">Discord</a>, <a href="https://x.com/aimointerp" rel="noopener noreferrer" target="_blank">X</a> and <a href="https://bsky.app/profile/aimointerp.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a>!</p>
+</main>
+
+<footer>
+    <p>
+        AIMO Interpretability Challenge &middot;
+        <a href="./">Challenge page</a> &middot;
+        <a href="https://arxiv.org/abs/2607.13899" target="_blank" rel="noopener noreferrer">Proposal paper</a> &middot;
+        <a href="mailto:aimo.interp@gmail.com">aimo.interp@gmail.com</a>
+    </p>
+</footer>
+
+</body>
+</html>
