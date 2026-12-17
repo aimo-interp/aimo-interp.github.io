@@ -1279,6 +1279,19 @@
         .leaderboard-table tr.prize-bronze td { background: rgba(205, 127, 50, 0.09); }
         .leaderboard-table tr.award-only td { background: rgba(59, 108, 245, 0.04); }
 
+        .leaderboard-asterisk {
+            margin-left: 0.15rem;
+            color: var(--color-accent);
+            font-weight: 700;
+            cursor: help;
+        }
+
+        .leaderboard-footnote {
+            margin: 0.5rem 0 0;
+            color: var(--color-text-light);
+            font-size: 0.76rem;
+        }
+
         .leaderboard-table .paper {
             width: 92px;
             white-space: nowrap;
@@ -1923,6 +1936,8 @@
             <a href="https://www.codabench.org/competitions/16180/" target="_blank" rel="noopener noreferrer">View on Codabench ↗</a>
         </div>
 
+        <p class="leaderboard-footnote">* Not awarded a prize in this track: under the challenge rules, a report can receive only one leaderboard prize, so it receives its highest prize, here in the other track.</p>
+
         <noscript>
             <div class="leaderboard-state">
                 <p>JavaScript is required to show the final results table.</p>
@@ -2395,6 +2410,8 @@
     const leaderboardData = {"main": [[1, "minjoonyoo", 26, "CBg9J2fX79", 0.796426], [2, "hannahb", 47, "cV1YbKCZjF", 0.790987], [3, "vaibhavkanojia", 60, "y3pqaKSzgI", 0.749806], [4, "quditwolf", 46, "LAHZv9XG2Q", 0.733877], [5, "wzyfromhust", 32, "qnrUqNg0qi", 0.723193], [6, "lukefinigan", 43, "inSbMkAbmi", 0.722028], [7, "judeswallis", 22, "kxa8HTLglU", 0.714064], [8, "farhanishraq17", 56, "FioUd4zbSH", 0.682984], [9, "finnding_nemo", 23, "J9qEgtzIJ5", 0.678904], [10, "aie_30", 41, "j4deqvK0Ff", 0.671329], [11, "charanrajt", 29, "ffjPnjzARu", 0.66317], [12, "tom_aimo", 10, "GCVKrv3nv7", 0.65035], [13, "alexbuyan", 37, "GJlBe8WreA", 0.65035], [14, "neelsirivara", 45, "N6zKWOslqO", 0.647436], [15, "veseluhha", 12, "ofbgRgFMYi", 0.62704], [16, "rollingro", 57, "PjPIrcUBRf", 0.618298], [17, "reprogram8804", 54, "2Fl5DbvnUx", 0.616162], [18, "nongnat", 21, "DMowlY3GyC", 0.578477], [19, "yangtamin", 44, "35JVdzMttL", 0.575175], [20, "designmastersolutions", 15, "saEIM7m5am", 0.575175], [21, "lannie520", 58, "I6MXPSEU6F", 0.562354], [22, "Elias T.-H. Shieh", 18, "w7bMZzjNmN", 0.535548], [23, "muchen", 17, "tefVeuHSOK", 0.503497], [24, "houchiunyo", 20, "hb1KQ1xswZ", 0.5], [25, "exochard", 5, "ukqqVzGlKR", 0.5], [26, "dan23rr", 19, "3yWamVQLKV", 0.5], [27, "obarskyi", 25, "hXmQG5iZFJ", 0.5], [28, "adsingh1", 24, "jJ927QpSDl", 0.474359], [29, "KKLUV", 13, "7DarDiSSJL", 0.449301], [30, "blacklions", 33, "G1YRAEu4lJ", 0.445221], [31, "ytang", 6, "YFdu3KmgmA", 0.39627]], "small": [[1, "hannahb", 47, "cV1YbKCZjF", 0.870968], [2, "farhanishraq17", 56, "FioUd4zbSH", 0.854839], [3, "minjoonyoo", 26, "CBg9J2fX79", 0.854839], [4, "alexbuyan", 37, "GJlBe8WreA", 0.806452], [5, "siddhant_chaudhary__", 30, "TaoSxY2kQZ", 0.787097], [6, "charanrajt", 29, "ffjPnjzARu", 0.767742], [7, "finnding_nemo", 23, "J9qEgtzIJ5", 0.758065], [8, "uranus", 34, "nWMxVvoLUr", 0.758065], [9, "ytang", 6, "YFdu3KmgmA", 0.73871], [10, "Vishesh", 38, "NHONE52IiG", 0.73871], [11, "noel11", 49, "FloXcJ4XCf", 0.735484], [12, "sabyasachi", 31, "OUMSNS3fwJ", 0.719355], [13, "quditwolf", 46, "LAHZv9XG2Q", 0.719355], [14, "reprogram8804", 54, "2Fl5DbvnUx", 0.712903], [15, "rollingro", 57, "PjPIrcUBRf", 0.709677], [16, "lannie520", 58, "I6MXPSEU6F", 0.677419], [17, "nlhmnlhmnlhm", 59, "RyY1VMXUaq", 0.677419], [18, "nongnat", 21, "DMowlY3GyC", 0.677419], [19, "tom_aimo", 10, "GCVKrv3nv7", 0.674194], [20, "neelsirivara", 45, "N6zKWOslqO", 0.66129], [21, "veseluhha", 12, "ofbgRgFMYi", 0.645161], [22, "ryanleeai", 55, "pt4UFIWZSL", 0.641935], [23, "byeolki", 1, "Tx9lOh7HoU", 0.622581], [24, "aie_30", 41, "j4deqvK0Ff", 0.62043], [25, "rmtaware", 53, "2jF9sOteu3", 0.606452], [26, "designmastersolutions", 15, "saEIM7m5am", 0.596774], [27, "blacklions", 33, "G1YRAEu4lJ", 0.590323], [28, "LQDTU_Warrior_vn", 35, "YQlQV4kqDh", 0.558065], [29, "yemao", 50, "qcHksMN3Qn", 0.522581], [30, "max_gordeev", 52, "Dfj62rYs7Y", 0.522581], [31, "KKLUV", 13, "7DarDiSSJL", 0.519355], [32, "houchiunyo", 20, "hb1KQ1xswZ", 0.5], [33, "exochard", 5, "ukqqVzGlKR", 0.5], [34, "obarskyi", 25, "hXmQG5iZFJ", 0.5], [35, "yangtamin", 44, "35JVdzMttL", 0.46129], [36, "adsingh1", 24, "jJ927QpSDl", 0.435484], [37, "Elias T.-H. Shieh", 18, "w7bMZzjNmN", 0.422581], [38, "muchen", 17, "tefVeuHSOK", 0.409677], [39, "Francisco_Angulo", 9, "ICaEbpYqGK", 0.370968], [40, "minseokang", 39, "Cyq14AJJMX", 0.325806]]};
     // Prizes and awards as announced in winners.html, keyed by OpenReview number.
     const leaderboardAwards = {"main": {"26": ["🥇 1st prize", "✨ White-Box Award"], "60": ["🥈 2nd prize"], "46": ["🥉 3rd prize"], "56": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}, "small": {"47": ["🥇 1st prize"], "56": ["🥈 2nd prize", "✨ White-Box Award", "✍ Writeup Award"], "37": ["🥉 3rd prize"], "38": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}};
+    // Ranked above a prize winner, but already awarded a higher prize in the other track (one prize per report).
+    const leaderboardPrizeInOtherTrack = { main: [47], small: [26] };
     const leaderboardBaseline = 0.5;
     const percentFormatter = new Intl.NumberFormat(undefined, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -2430,6 +2447,13 @@
             const name = document.createElement('span');
             name.className = 'leaderboard-name';
             name.textContent = participant;
+            if (leaderboardPrizeInOtherTrack[track].includes(paper)) {
+                const mark = document.createElement('sup');
+                mark.className = 'leaderboard-asterisk';
+                mark.textContent = '*';
+                mark.title = 'Prize awarded in the other track';
+                name.appendChild(mark);
+            }
             const who = document.createDocumentFragment();
             who.appendChild(name);
             const awards = leaderboardAwards[track][paper] || [];
