@@ -1177,7 +1177,8 @@
             color: var(--color-text);
         }
 
-        .leaderboard-table .leaderboard-baseline .submitted {
+        .leaderboard-table .leaderboard-baseline .submitted,
+        .leaderboard-table .leaderboard-baseline .paper {
             color: var(--color-text-light);
             font-size: 0.65rem;
             text-transform: uppercase;
@@ -1239,6 +1240,62 @@
 
         .leaderboard-table td.submitted span {
             display: block;
+        }
+
+        .leaderboard-name {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .leaderboard-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-top: 0.3rem;
+            white-space: normal;
+        }
+
+        .leaderboard-badge {
+            padding: 0.08rem 0.45rem;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .leaderboard-badge.gold { background: #fbf1d6; border-color: #e7c979; color: #7a5a0c; }
+        .leaderboard-badge.silver { background: #eef1f6; border-color: #c4ccd8; color: #475266; }
+        .leaderboard-badge.bronze { background: #f8e9dc; border-color: #ddb38d; color: #7c4a1e; }
+        .leaderboard-badge.whitebox { background: #e3f7fb; border-color: #8fdcec; color: #0b6b80; }
+        .leaderboard-badge.writeup { background: #e9efff; border-color: #a9bffb; color: #2a4fc0; }
+        .leaderboard-badge.shortlist { background: transparent; border-color: #c9d3ea; border-style: dashed; color: var(--color-text-light); }
+
+        .leaderboard-table tr.prize-gold td { background: rgba(212, 168, 67, 0.10); }
+        .leaderboard-table tr.prize-silver td { background: rgba(148, 163, 184, 0.12); }
+        .leaderboard-table tr.prize-bronze td { background: rgba(205, 127, 50, 0.09); }
+        .leaderboard-table tr.award-only td { background: rgba(59, 108, 245, 0.04); }
+
+        .leaderboard-table .paper {
+            width: 92px;
+            white-space: nowrap;
+        }
+
+        .leaderboard-table td.paper {
+            font-size: 0.78rem;
+        }
+
+        .leaderboard-table td.paper a {
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .leaderboard-table td.paper a:hover {
+            text-decoration: underline;
         }
 
         .leaderboard-table .submission-time {
@@ -1810,20 +1867,20 @@
 <section id="leaderboard">
     <div class="section-inner">
         <div class="leaderboard-header">
-            <div class="section-label">Live Standings</div>
+            <div class="section-label">Final Results</div>
             <h2 class="section-title">Leaderboard</h2>
-            <p>Current best submissions for each competition track, updated automatically from Codabench.</p>
+            <p>Final results on the held-out test set. The test set consists of problems that had never appeared on the internet before the challenge.</p>
         </div>
 
         <div class="leaderboard-notice" role="note">
-            <strong>These are not final results.</strong> Find the overview of winning submissions in the <a href="winners.html">Announcement of results</a>.
+            Find the overview of winning submissions in the <a href="winners.html">Announcement of results</a>.
         </div>
 
         <div class="leaderboard-grid">
             <article class="leaderboard-card main">
                 <h3 class="leaderboard-track-title">🏆 Main Track</h3>
                 <div class="leaderboard-state" id="leaderboard-main-state" role="status" aria-live="polite">
-                    <p>Loading the latest standings…</p>
+                    <p>Loading…</p>
                 </div>
                 <div class="leaderboard-table-wrap" id="leaderboard-main-table" hidden>
                     <table class="leaderboard-table">
@@ -1831,8 +1888,8 @@
                             <tr>
                                 <th class="rank" scope="col">Rank</th>
                                 <th class="participant" scope="col">Participant</th>
-                                <th class="submitted" scope="col">Submitted</th>
-                                <th class="score" scope="col">Accuracy</th>
+                                <th class="paper" scope="col">OpenReview</th>
+                                <th class="score" scope="col">Score</th>
                             </tr>
                         </thead>
                         <tbody id="leaderboard-main-body"></tbody>
@@ -1843,7 +1900,7 @@
             <article class="leaderboard-card small">
                 <h3 class="leaderboard-track-title">🔬 Small Models Track</h3>
                 <div class="leaderboard-state" id="leaderboard-small-state" role="status" aria-live="polite">
-                    <p>Loading the latest standings…</p>
+                    <p>Loading…</p>
                 </div>
                 <div class="leaderboard-table-wrap" id="leaderboard-small-table" hidden>
                     <table class="leaderboard-table">
@@ -1851,8 +1908,8 @@
                             <tr>
                                 <th class="rank" scope="col">Rank</th>
                                 <th class="participant" scope="col">Participant</th>
-                                <th class="submitted" scope="col">Submitted</th>
-                                <th class="score" scope="col">Accuracy</th>
+                                <th class="paper" scope="col">OpenReview</th>
+                                <th class="score" scope="col">Score</th>
                             </tr>
                         </thead>
                         <tbody id="leaderboard-small-body"></tbody>
@@ -1861,14 +1918,14 @@
             </article>
         </div>
 
-        <div class="leaderboard-meta" id="leaderboard-meta" hidden>
-            <span id="leaderboard-updated"><span class="live-dot" aria-hidden="true"></span>Last updated: —</span>
+        <div class="leaderboard-meta" id="leaderboard-meta">
+            <span>One entry per participant (best submission). Papers rejected on OpenReview are not ranked.</span>
             <a href="https://www.codabench.org/competitions/16180/" target="_blank" rel="noopener noreferrer">View on Codabench ↗</a>
         </div>
 
         <noscript>
             <div class="leaderboard-state">
-                <p>JavaScript is required to load the live standings. You can view them directly on <a href="https://www.codabench.org/competitions/16180/">Codabench</a>.</p>
+                <p>JavaScript is required to show the final results table.</p>
             </div>
         </noscript>
     </div>
@@ -2334,236 +2391,78 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll(); // set on page load
 
-    const LEADERBOARD_API = 'https://vps.josefkuchar.com/leaderboards';
-    const leaderboardTracks = ['main', 'small'];
-    const leaderboardBaselines = { main: 0.52, small: 0.5 };
-    const leaderboardViews = Object.fromEntries(leaderboardTracks.map(track => [track, {
-        state: document.getElementById(`leaderboard-${track}-state`),
-        table: document.getElementById(`leaderboard-${track}-table`),
-        body: document.getElementById(`leaderboard-${track}-body`)
-    }]));
-    const leaderboardMeta = document.getElementById('leaderboard-meta');
-    const leaderboardUpdated = document.getElementById('leaderboard-updated');
-    let leaderboardData = null;
+    // Final test-set ranking: [rank, Codabench user, OpenReview number, OpenReview forum id, balanced accuracy].
+    const leaderboardData = {"main": [[1, "minjoonyoo", 26, "CBg9J2fX79", 0.796426], [2, "hannahb", 47, "cV1YbKCZjF", 0.790987], [3, "vaibhavkanojia", 60, "y3pqaKSzgI", 0.749806], [4, "quditwolf", 46, "LAHZv9XG2Q", 0.733877], [5, "wzyfromhust", 32, "qnrUqNg0qi", 0.723193], [6, "lukefinigan", 43, "inSbMkAbmi", 0.722028], [7, "judeswallis", 22, "kxa8HTLglU", 0.714064], [8, "farhanishraq17", 56, "FioUd4zbSH", 0.682984], [9, "finnding_nemo", 23, "J9qEgtzIJ5", 0.678904], [10, "aie_30", 41, "j4deqvK0Ff", 0.671329], [11, "charanrajt", 29, "ffjPnjzARu", 0.66317], [12, "tom_aimo", 10, "GCVKrv3nv7", 0.65035], [13, "alexbuyan", 37, "GJlBe8WreA", 0.65035], [14, "neelsirivara", 45, "N6zKWOslqO", 0.647436], [15, "veseluhha", 12, "ofbgRgFMYi", 0.62704], [16, "rollingro", 57, "PjPIrcUBRf", 0.618298], [17, "reprogram8804", 54, "2Fl5DbvnUx", 0.616162], [18, "nongnat", 21, "DMowlY3GyC", 0.578477], [19, "yangtamin", 44, "35JVdzMttL", 0.575175], [20, "designmastersolutions", 15, "saEIM7m5am", 0.575175], [21, "lannie520", 58, "I6MXPSEU6F", 0.562354], [22, "Elias T.-H. Shieh", 18, "w7bMZzjNmN", 0.535548], [23, "muchen", 17, "tefVeuHSOK", 0.503497], [24, "houchiunyo", 20, "hb1KQ1xswZ", 0.5], [25, "exochard", 5, "ukqqVzGlKR", 0.5], [26, "dan23rr", 19, "3yWamVQLKV", 0.5], [27, "obarskyi", 25, "hXmQG5iZFJ", 0.5], [28, "adsingh1", 24, "jJ927QpSDl", 0.474359], [29, "KKLUV", 13, "7DarDiSSJL", 0.449301], [30, "blacklions", 33, "G1YRAEu4lJ", 0.445221], [31, "ytang", 6, "YFdu3KmgmA", 0.39627]], "small": [[1, "hannahb", 47, "cV1YbKCZjF", 0.870968], [2, "farhanishraq17", 56, "FioUd4zbSH", 0.854839], [3, "minjoonyoo", 26, "CBg9J2fX79", 0.854839], [4, "alexbuyan", 37, "GJlBe8WreA", 0.806452], [5, "siddhant_chaudhary__", 30, "TaoSxY2kQZ", 0.787097], [6, "charanrajt", 29, "ffjPnjzARu", 0.767742], [7, "finnding_nemo", 23, "J9qEgtzIJ5", 0.758065], [8, "uranus", 34, "nWMxVvoLUr", 0.758065], [9, "ytang", 6, "YFdu3KmgmA", 0.73871], [10, "Vishesh", 38, "NHONE52IiG", 0.73871], [11, "noel11", 49, "FloXcJ4XCf", 0.735484], [12, "sabyasachi", 31, "OUMSNS3fwJ", 0.719355], [13, "quditwolf", 46, "LAHZv9XG2Q", 0.719355], [14, "reprogram8804", 54, "2Fl5DbvnUx", 0.712903], [15, "rollingro", 57, "PjPIrcUBRf", 0.709677], [16, "lannie520", 58, "I6MXPSEU6F", 0.677419], [17, "nlhmnlhmnlhm", 59, "RyY1VMXUaq", 0.677419], [18, "nongnat", 21, "DMowlY3GyC", 0.677419], [19, "tom_aimo", 10, "GCVKrv3nv7", 0.674194], [20, "neelsirivara", 45, "N6zKWOslqO", 0.66129], [21, "veseluhha", 12, "ofbgRgFMYi", 0.645161], [22, "ryanleeai", 55, "pt4UFIWZSL", 0.641935], [23, "byeolki", 1, "Tx9lOh7HoU", 0.622581], [24, "aie_30", 41, "j4deqvK0Ff", 0.62043], [25, "rmtaware", 53, "2jF9sOteu3", 0.606452], [26, "designmastersolutions", 15, "saEIM7m5am", 0.596774], [27, "blacklions", 33, "G1YRAEu4lJ", 0.590323], [28, "LQDTU_Warrior_vn", 35, "YQlQV4kqDh", 0.558065], [29, "yemao", 50, "qcHksMN3Qn", 0.522581], [30, "max_gordeev", 52, "Dfj62rYs7Y", 0.522581], [31, "KKLUV", 13, "7DarDiSSJL", 0.519355], [32, "houchiunyo", 20, "hb1KQ1xswZ", 0.5], [33, "exochard", 5, "ukqqVzGlKR", 0.5], [34, "obarskyi", 25, "hXmQG5iZFJ", 0.5], [35, "yangtamin", 44, "35JVdzMttL", 0.46129], [36, "adsingh1", 24, "jJ927QpSDl", 0.435484], [37, "Elias T.-H. Shieh", 18, "w7bMZzjNmN", 0.422581], [38, "muchen", 17, "tefVeuHSOK", 0.409677], [39, "Francisco_Angulo", 9, "ICaEbpYqGK", 0.370968], [40, "minseokang", 39, "Cyq14AJJMX", 0.325806]]};
+    // Prizes and awards as announced in winners.html, keyed by OpenReview number.
+    const leaderboardAwards = {"main": {"26": ["🥇 1st prize", "✨ White-Box Award"], "60": ["🥈 2nd prize"], "46": ["🥉 3rd prize"], "56": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}, "small": {"47": ["🥇 1st prize"], "56": ["🥈 2nd prize", "✨ White-Box Award", "✍ Writeup Award"], "37": ["🥉 3rd prize"], "38": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}};
+    const leaderboardBaseline = 0.5;
+    const percentFormatter = new Intl.NumberFormat(undefined, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-    const percentFormatter = new Intl.NumberFormat(undefined, {
-        style: 'percent',
-        maximumFractionDigits: 1
-    });
-
-    function formatSubmissionDateTime(value) {
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return null;
-        return {
-            date: date.toLocaleDateString(undefined, {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
-            }),
-            time: date.toLocaleTimeString(undefined, {
-                hour: '2-digit',
-                minute: '2-digit'
-            }),
-            exact: date.toLocaleString()
-        };
-    }
-
-    function safeProfileUrl(value) {
-        try {
-            const url = new URL(value);
-            return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-        } catch {
-            return null;
-        }
+    function leaderboardCell(className, content) {
+        const cell = document.createElement('td');
+        cell.className = className;
+        if (content instanceof Node) cell.appendChild(content); else cell.textContent = content;
+        return cell;
     }
 
     function createBaselineRow(track) {
         const row = document.createElement('tr');
         row.className = `leaderboard-baseline ${track}`;
-        row.setAttribute('aria-label', `${track === 'main' ? 'Main Track' : 'Small Models Track'} baseline: ${percentFormatter.format(leaderboardBaselines[track])}`);
-
-        const rankCell = document.createElement('td');
-        rankCell.className = 'rank';
-        rankCell.textContent = '—';
-        row.appendChild(rankCell);
-
-        const labelCell = document.createElement('td');
-        labelCell.className = 'participant';
-        labelCell.textContent = 'Baseline';
-        row.appendChild(labelCell);
-
-        const referenceCell = document.createElement('td');
-        referenceCell.className = 'submitted';
-        referenceCell.textContent = 'Reference';
-        row.appendChild(referenceCell);
-
-        const scoreCell = document.createElement('td');
-        scoreCell.className = 'score';
-        scoreCell.textContent = percentFormatter.format(leaderboardBaselines[track]);
-        row.appendChild(scoreCell);
-
+        row.append(leaderboardCell('rank', '—'), leaderboardCell('participant', 'Baseline'),
+            leaderboardCell('paper', '—'), leaderboardCell('score', percentFormatter.format(leaderboardBaseline)));
         return row;
     }
 
     function renderLeaderboard(track) {
-        if (!leaderboardData) return;
-
-        const view = leaderboardViews[track];
-        const entries = leaderboardData.leaderboards[track] || [];
+        const body = document.getElementById(`leaderboard-${track}-body`);
         const fragment = document.createDocumentFragment();
-        const baseline = leaderboardBaselines[track];
         let baselineInserted = false;
-
-        entries.forEach((entry, index) => {
-            const score = Number(entry.accuracy);
-            if (!baselineInserted && (!Number.isFinite(score) || score <= baseline)) {
+        leaderboardData[track].forEach(([rank, participant, paper, forum, score]) => {
+            if (!baselineInserted && score <= leaderboardBaseline) {
                 fragment.appendChild(createBaselineRow(track));
                 baselineInserted = true;
             }
-
+            const link = document.createElement('a');
+            link.href = `https://openreview.net/forum?id=${encodeURIComponent(forum)}`;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = `#${paper}`;
+            const name = document.createElement('span');
+            name.className = 'leaderboard-name';
+            name.textContent = participant;
+            const who = document.createDocumentFragment();
+            who.appendChild(name);
+            const awards = leaderboardAwards[track][paper] || [];
+            const kind = award => award.startsWith('🥇') ? 'gold' : award.startsWith('🥈') ? 'silver'
+                : award.startsWith('🥉') ? 'bronze' : award.includes('White-Box') ? 'whitebox'
+                : award.includes('Honorable mention') ? 'shortlist' : 'writeup';
+            if (awards.length) {
+                const badges = document.createElement('span');
+                badges.className = 'leaderboard-badges';
+                awards.forEach(award => {
+                    const badge = document.createElement('span');
+                    badge.className = `leaderboard-badge ${kind(award)}`;
+                    badge.textContent = award;
+                    if (kind(award) === 'shortlist') badge.title = 'Shortlisted for the Writeup Award';
+                    badges.appendChild(badge);
+                });
+                who.appendChild(badges);
+            }
             const row = document.createElement('tr');
-
-            const rankCell = document.createElement('td');
-            rankCell.className = 'rank';
-            rankCell.textContent = String(index + 1);
-            row.appendChild(rankCell);
-
-            const participantCell = document.createElement('td');
-            participantCell.className = 'participant';
-            const profileUrl = safeProfileUrl(entry.owner_url);
-            if (profileUrl) {
-                const profileLink = document.createElement('a');
-                profileLink.href = profileUrl;
-                profileLink.target = '_blank';
-                profileLink.rel = 'noopener noreferrer';
-                profileLink.textContent = entry.owner_name || 'Unknown participant';
-                participantCell.appendChild(profileLink);
-            } else {
-                participantCell.textContent = entry.owner_name || 'Unknown participant';
-            }
-            row.appendChild(participantCell);
-
-            const submittedCell = document.createElement('td');
-            submittedCell.className = 'submitted';
-            const submitted = formatSubmissionDateTime(entry.submission_time);
-            if (submitted) {
-                const dateLine = document.createElement('span');
-                dateLine.textContent = submitted.date;
-                const timeLine = document.createElement('span');
-                timeLine.className = 'submission-time';
-                timeLine.textContent = submitted.time;
-                submittedCell.append(dateLine, timeLine);
-                submittedCell.title = submitted.exact;
-            } else {
-                submittedCell.textContent = '—';
-            }
-            row.appendChild(submittedCell);
-
-            const scoreCell = document.createElement('td');
-            scoreCell.className = 'score';
-            scoreCell.textContent = Number.isFinite(score) ? percentFormatter.format(score) : '—';
-            row.appendChild(scoreCell);
-
+            const prize = awards.map(kind).find(k => ['gold', 'silver', 'bronze'].includes(k));
+            if (prize) row.className = `prize-${prize}`;
+            else if (awards.some(a => kind(a) !== 'shortlist')) row.className = 'award-only';
+            row.append(leaderboardCell('rank', String(rank)), leaderboardCell('participant', who),
+                leaderboardCell('paper', link), leaderboardCell('score', percentFormatter.format(score)));
             fragment.appendChild(row);
         });
-
-        if (!baselineInserted) {
-            fragment.appendChild(createBaselineRow(track));
-        }
-
-        view.body.replaceChildren(fragment);
-        view.state.hidden = true;
-        view.table.hidden = false;
-
-        if (!entries.length) {
-            view.state.replaceChildren();
-            const emptyMessage = document.createElement('p');
-            emptyMessage.textContent = 'No ranked submissions yet. Be the first!';
-            view.state.appendChild(emptyMessage);
-            view.state.hidden = false;
-            view.table.hidden = true;
-        }
+        if (!baselineInserted) fragment.appendChild(createBaselineRow(track));
+        body.replaceChildren(fragment);
+        document.getElementById(`leaderboard-${track}-state`).hidden = true;
+        document.getElementById(`leaderboard-${track}-table`).hidden = false;
     }
 
-    function renderLeaderboards() {
-        leaderboardTracks.forEach(renderLeaderboard);
-        leaderboardMeta.hidden = false;
-    }
-
-    function updateLastUpdated(value) {
-        const date = new Date(value);
-        const label = Number.isNaN(date.getTime())
-            ? 'just now'
-            : date.toLocaleString(undefined, {
-                dateStyle: 'medium',
-                timeStyle: 'short'
-            });
-        leaderboardUpdated.replaceChildren();
-        const liveDot = document.createElement('span');
-        liveDot.className = 'live-dot';
-        liveDot.setAttribute('aria-hidden', 'true');
-        leaderboardUpdated.append(liveDot, `Last updated: ${label}`);
-    }
-
-    async function loadLeaderboard() {
-        if (!leaderboardData) {
-            leaderboardTracks.forEach(track => {
-                const state = leaderboardViews[track].state;
-                state.hidden = false;
-                state.replaceChildren();
-                const loadingMessage = document.createElement('p');
-                loadingMessage.textContent = 'Loading the latest standings…';
-                state.appendChild(loadingMessage);
-            });
-        }
-
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 10000);
-
-        try {
-            const response = await fetch(LEADERBOARD_API, {
-                cache: 'no-store',
-                signal: controller.signal
-            });
-            if (!response.ok) throw new Error(`Leaderboard request failed (${response.status})`);
-
-            const data = await response.json();
-            if (!data.leaderboards || !Array.isArray(data.leaderboards.main) || !Array.isArray(data.leaderboards.small)) {
-                throw new Error('Unexpected leaderboard response');
-            }
-
-            leaderboardData = data;
-            renderLeaderboards();
-            updateLastUpdated(data.last_updated_at);
-        } catch (error) {
-            if (leaderboardData) {
-                leaderboardUpdated.textContent = 'Could not refresh — showing the last loaded standings';
-            } else {
-                leaderboardTracks.forEach(track => {
-                    const state = leaderboardViews[track].state;
-                    state.replaceChildren();
-                    const errorMessage = document.createElement('p');
-                    errorMessage.textContent = 'The live standings could not be loaded right now.';
-                    const fallbackMessage = document.createElement('p');
-                    const fallbackLink = document.createElement('a');
-                    fallbackLink.href = 'https://www.codabench.org/competitions/16180/';
-                    fallbackLink.target = '_blank';
-                    fallbackLink.rel = 'noopener noreferrer';
-                    fallbackLink.textContent = 'View the leaderboard on Codabench';
-                    fallbackMessage.appendChild(fallbackLink);
-                    state.append(errorMessage, fallbackMessage);
-                });
-            }
-            console.error('Unable to load leaderboard:', error);
-        } finally {
-            window.clearTimeout(timeout);
-        }
-    }
-
-    loadLeaderboard();
-    window.setInterval(() => {
-        if (!document.hidden) loadLeaderboard();
-    }, 5 * 60 * 1000);
+    ['main', 'small'].forEach(renderLeaderboard);
 </script>
 
 </body>
