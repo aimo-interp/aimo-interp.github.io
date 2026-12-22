@@ -1313,13 +1313,15 @@
             font-size: 0.78rem;
         }
 
-        .leaderboard-table td.paper a {
+        .leaderboard-table td.paper a,
+        .leaderboard-table td.submission a {
             color: var(--color-primary);
             font-weight: 600;
             text-decoration: none;
         }
 
-        .leaderboard-table td.paper a:hover {
+        .leaderboard-table td.paper a:hover,
+        .leaderboard-table td.submission a:hover {
             text-decoration: underline;
         }
 
@@ -1913,8 +1915,8 @@
                             <tr>
                                 <th class="rank" scope="col">Rank</th>
                                 <th class="participant" scope="col">Participant</th>
-                                <th class="submission" scope="col">Codabench ID</th>
-                                <th class="paper" scope="col">OpenReview</th>
+                                <th class="paper" scope="col">Report</th>
+                                <th class="submission" scope="col">Implementation</th>
                                 <th class="score" scope="col">Score</th>
                             </tr>
                         </thead>
@@ -1934,8 +1936,8 @@
                             <tr>
                                 <th class="rank" scope="col">Rank</th>
                                 <th class="participant" scope="col">Participant</th>
-                                <th class="submission" scope="col">Codabench ID</th>
-                                <th class="paper" scope="col">OpenReview</th>
+                                <th class="paper" scope="col">Report</th>
+                                <th class="submission" scope="col">Implementation</th>
                                 <th class="score" scope="col">Score</th>
                             </tr>
                         </thead>
@@ -2426,6 +2428,9 @@
     const leaderboardData = {"main": [[1, "minjoonyoo", 1016760, 26, "CBg9J2fX79", 0.796426, 1], [2, "hannahb", 1027308, 47, "cV1YbKCZjF", 0.790987, 1], [3, "vaibhavkanojia", 1022291, 60, "y3pqaKSzgI", 0.749806, 1], [4, "vaibhavkanojia", 1026955, 60, "y3pqaKSzgI", 0.743395, 0], [5, "quditwolf", 1028465, 46, "LAHZv9XG2Q", 0.733877, 1], [6, "wzyfromhust", 1004192, 32, "qnrUqNg0qi", 0.723193, 1], [7, "lukefinigan", 1024442, 43, "inSbMkAbmi", 0.722028, 1], [8, "lukefinigan", 1024947, 43, "inSbMkAbmi", 0.71756, 0], [9, "judeswallis", 1028490, 22, "kxa8HTLglU", 0.714064, 1], [10, "farhanishraq17", 1010444, 56, "FioUd4zbSH", 0.682984, 1], [11, "finnding_nemo", 1014619, 23, "J9qEgtzIJ5", 0.678904, 1], [12, "aie_30", 1001604, 41, "j4deqvK0Ff", 0.671329, 1], [13, "judeswallis", 1008801, 22, "kxa8HTLglU", 0.669969, 0], [14, "charanrajt", 1009914, 29, "ffjPnjzARu", 0.66317, 1], [15, "tom_aimo", 1021085, 10, "GCVKrv3nv7", 0.65035, 1], [16, "alexbuyan", 1022615, 37, "GJlBe8WreA", 0.65035, 1], [17, "neelsirivara", 1010372, 45, "N6zKWOslqO", 0.647436, 1], [18, "veseluhha", 1023362, 12, "ofbgRgFMYi", 0.62704, 1], [19, "rollingro", 1027272, 57, "PjPIrcUBRf", 0.618298, 1], [20, "reprogram8804", 1021644, 54, "2Fl5DbvnUx", 0.616162, 1], [21, "wzyfromhust", 1004300, 32, "qnrUqNg0qi", 0.60101, 0], [22, "nongnat", 1011261, 21, "DMowlY3GyC", 0.578477, 1], [23, "yangtamin", 979466, 44, "35JVdzMttL", 0.575175, 1], [24, "designmastersolutions", 1019467, 15, "saEIM7m5am", 0.575175, 1], [25, "lannie520", 1027283, 58, "I6MXPSEU6F", 0.562354, 1], [26, "Elias T.-H. Shieh", 1025710, 18, "w7bMZzjNmN", 0.535548, 1], [27, "muchen", 1018123, 17, "tefVeuHSOK", 0.503497, 1], [28, "houchiunyo", 1011417, 20, "hb1KQ1xswZ", 0.5, 1], [29, "exochard", 1014009, 5, "ukqqVzGlKR", 0.5, 1], [30, "dan23rr", 1016732, 19, "3yWamVQLKV", 0.5, 1], [31, "obarskyi", 933057, 25, "hXmQG5iZFJ", 0.5, 1], [32, "adsingh1", 1028276, 24, "jJ927QpSDl", 0.474359, 1], [33, "dan23rr", 1016713, 19, "3yWamVQLKV", 0.467949, 0], [34, "KKLUV", 1011026, 13, "7DarDiSSJL", 0.449301, 1], [35, "blacklions", 995626, 33, "G1YRAEu4lJ", 0.445221, 1], [36, "ytang", 991098, 6, "YFdu3KmgmA", 0.39627, 1]], "small": [[1, "hannahb", 1028748, 47, "cV1YbKCZjF", 0.870968, 1], [2, "farhanishraq17", 1010961, 56, "FioUd4zbSH", 0.854839, 1], [3, "minjoonyoo", 1019315, 26, "CBg9J2fX79", 0.854839, 1], [4, "alexbuyan", 1022614, 37, "GJlBe8WreA", 0.806452, 1], [5, "siddhant_chaudhary__", 980127, 30, "TaoSxY2kQZ", 0.787097, 1], [6, "siddhant_chaudhary__", 987913, 30, "TaoSxY2kQZ", 0.774194, 0], [7, "charanrajt", 1006344, 29, "ffjPnjzARu", 0.767742, 1], [8, "finnding_nemo", 1014622, 23, "J9qEgtzIJ5", 0.758065, 1], [9, "uranus", 1002406, 34, "nWMxVvoLUr", 0.758065, 1], [10, "ytang", 1022932, 6, "YFdu3KmgmA", 0.73871, 1], [11, "Vishesh", 1025296, 38, "NHONE52IiG", 0.73871, 1], [12, "noel11", 1003145, 49, "FloXcJ4XCf", 0.735484, 1], [13, "uranus", 1021328, 34, "nWMxVvoLUr", 0.725806, 0], [14, "sabyasachi", 1023618, 31, "OUMSNS3fwJ", 0.719355, 1], [15, "quditwolf", 1029226, 46, "LAHZv9XG2Q", 0.719355, 1], [16, "reprogram8804", 1021646, 54, "2Fl5DbvnUx", 0.712903, 1], [17, "rollingro", 1022636, 57, "PjPIrcUBRf", 0.709677, 1], [18, "lannie520", 1027284, 58, "I6MXPSEU6F", 0.677419, 1], [19, "nlhmnlhmnlhm", 1015473, 59, "RyY1VMXUaq", 0.677419, 1], [20, "nongnat", 1009859, 21, "DMowlY3GyC", 0.677419, 1], [21, "tom_aimo", 994426, 10, "GCVKrv3nv7", 0.674194, 1], [22, "neelsirivara", 1010376, 45, "N6zKWOslqO", 0.66129, 1], [23, "Vishesh", 1026239, 38, "NHONE52IiG", 0.654839, 0], [24, "veseluhha", 1023363, 12, "ofbgRgFMYi", 0.645161, 1], [25, "ryanleeai", 1003725, 55, "pt4UFIWZSL", 0.641935, 1], [26, "sabyasachi", 1024956, 31, "OUMSNS3fwJ", 0.635484, 0], [27, "byeolki", 1003364, 1, "Tx9lOh7HoU", 0.622581, 1], [28, "aie_30", 1001606, 41, "j4deqvK0Ff", 0.62043, 1], [29, "rmtaware", 1014195, 53, "2jF9sOteu3", 0.606452, 1], [30, "designmastersolutions", 1019144, 15, "saEIM7m5am", 0.596774, 1], [31, "blacklions", 1018008, 33, "G1YRAEu4lJ", 0.590323, 1], [32, "byeolki", 1003361, 1, "Tx9lOh7HoU", 0.574194, 0], [33, "rmtaware", 1026158, 53, "2jF9sOteu3", 0.558065, 0], [34, "LQDTU_Warrior_vn", 1019285, 35, "YQlQV4kqDh", 0.558065, 1], [35, "yemao", 1027384, 50, "qcHksMN3Qn", 0.522581, 1], [36, "max_gordeev", 1028595, 52, "Dfj62rYs7Y", 0.522581, 1], [37, "KKLUV", 1011489, 13, "7DarDiSSJL", 0.519355, 1], [38, "houchiunyo", 1011422, 20, "hb1KQ1xswZ", 0.5, 1], [39, "exochard", 1014010, 5, "ukqqVzGlKR", 0.5, 1], [40, "obarskyi", 932631, 25, "hXmQG5iZFJ", 0.5, 1], [41, "yangtamin", 979457, 44, "35JVdzMttL", 0.46129, 1], [42, "adsingh1", 1028525, 24, "jJ927QpSDl", 0.435484, 1], [43, "Elias T.-H. Shieh", 1025708, 18, "w7bMZzjNmN", 0.422581, 1], [44, "muchen", 1018125, 17, "tefVeuHSOK", 0.409677, 1], [45, "max_gordeev", 1026323, 52, "Dfj62rYs7Y", 0.393548, 0], [46, "Francisco_Angulo", 1015694, 9, "ICaEbpYqGK", 0.370968, 1], [47, "minseokang", 1011464, 39, "Cyq14AJJMX", 0.325806, 1], [48, "noel11", 1019086, 49, "FloXcJ4XCf", 0.264516, 0]]};
     // Prizes and awards as announced in winners.html, keyed by OpenReview number.
     const leaderboardAwards = {"main": {"26": ["🥇 1st prize", "✨ White-Box Award"], "60": ["🥈 2nd prize"], "46": ["🥉 3rd prize"], "56": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}, "small": {"47": ["🥇 1st prize"], "56": ["🥈 2nd prize", "✨ White-Box Award", "✍ Writeup Award"], "37": ["🥉 3rd prize"], "38": ["✍ Writeup Award"], "57": ["✍ Writeup Award"], "29": ["✍ Writeup Award"], "6": ["✍ Honorable mention"], "17": ["✍ Honorable mention"]}};
+    // Codabench submissions whose code is in the supplementary material of their OpenReview report
+    // (checked file by file against the submitted bundle); only these IDs link to that material.
+    const leaderboardSupplementary = new Set([932631, 933057, 980127, 987913, 991098, 994426, 995626, 1003145, 1003361, 1003364, 1003725, 1008801, 1009859, 1010372, 1010376, 1010444, 1010961, 1011026, 1011261, 1011417, 1011422, 1011489, 1014009, 1014010, 1014195, 1014619, 1014622, 1015473, 1015694, 1016760, 1018008, 1018123, 1018125, 1019086, 1019315, 1021085, 1021644, 1021646, 1022291, 1022614, 1022615, 1022932, 1023362, 1023363, 1023618, 1024442, 1024947, 1024956, 1025296, 1025708, 1025710, 1026158, 1026239, 1026323, 1026955, 1027283, 1027284, 1027384, 1028276, 1028465, 1028490, 1028525, 1029226]);
     // Ranked above a prize winner, but already awarded a higher prize in the other track (one prize per report).
     const leaderboardPrizeInOtherTrack = { main: [47], small: [26] };
     const leaderboardBaseline = 0.5;
@@ -2442,7 +2447,7 @@
         const row = document.createElement('tr');
         row.className = `leaderboard-baseline ${track}`;
         row.append(leaderboardCell('rank', '—'), leaderboardCell('participant', 'Baseline'),
-            leaderboardCell('submission', '—'), leaderboardCell('paper', '—'), leaderboardCell('score', percentFormatter.format(leaderboardBaseline)));
+            leaderboardCell('paper', '—'), leaderboardCell('submission', '—'), leaderboardCell('score', percentFormatter.format(leaderboardBaseline)));
         return row;
     }
 
@@ -2460,6 +2465,15 @@
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
             link.textContent = `#${paper}`;
+            let implementation = String(submission);
+            if (leaderboardSupplementary.has(submission)) {
+                implementation = document.createElement('a');
+                implementation.href = `https://openreview.net/attachment?id=${encodeURIComponent(forum)}&name=supplementary_material`;
+                implementation.target = '_blank';
+                implementation.rel = 'noopener noreferrer';
+                implementation.title = 'Supplementary material submitted with the report on OpenReview';
+                implementation.textContent = String(submission);
+            }
             const name = document.createElement('span');
             name.className = 'leaderboard-name';
             name.textContent = participant;
@@ -2493,7 +2507,7 @@
             if (prize) row.className = `prize-${prize}`;
             else if (awards.some(a => kind(a) !== 'shortlist')) row.className = 'award-only';
             row.append(leaderboardCell('rank', String(rank)), leaderboardCell('participant', who),
-                leaderboardCell('submission', String(submission)), leaderboardCell('paper', link), leaderboardCell('score', percentFormatter.format(score)));
+                leaderboardCell('paper', link), leaderboardCell('submission', implementation), leaderboardCell('score', percentFormatter.format(score)));
             fragment.appendChild(row);
         });
         if (!baselineInserted) fragment.appendChild(createBaselineRow(track));
